@@ -1,0 +1,565 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: #0a0a0c;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	font-family: 'Montserrat', sans-serif;
+	height: 100vh;
+	margin: 0;
+	padding: 10px;
+}
+
+h1 {
+	font-weight: bold;
+	margin: 0;
+    color: #13c8ec;
+	font-size: clamp(20px, 4vw, 24px);
+}
+
+h2 {
+	text-align: center;
+}
+
+p {
+	font-size: 14px;
+	font-weight: 100;
+	line-height: 1.5;
+	letter-spacing: 0.5px;
+	margin: 15px 0 20px;
+}
+
+span {
+	font-size: 12px;
+    color: #c2b3b3;
+}
+
+a {
+	color:#c2b3b3;
+	font-size: 13px;
+	text-decoration: none;
+	margin: 10px 0;
+	transition: color 0.3s ease;
+}
+
+a:hover {
+	color: #13c8ec;
+}
+
+button {
+	border-radius: 50px;
+	border: 1px solid #13c8ec;
+	background-color: #13c8ec;
+	color: #FFFFFF;
+	font-size: 14px;
+	font-weight: bold;
+	padding: 12px 45px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.form-container button:hover {
+    background-color: transparent;
+    color: #13c8ec;
+    box-shadow: 0 0 15px rgba(19, 200, 236, 0.5);
+}
+
+button:active {
+	transform: scale(0.95);
+}
+
+button:focus {
+	outline: none;
+}
+
+button.ghost {
+	background-color: transparent;
+	border-color: #FFFFFF;
+	color: #FFFFFF;
+}
+
+button.ghost:hover {
+	background-color: rgba(255, 255, 255, 0.1);
+	border-color: #13c8ec;
+	color: #13c8ec;
+}
+
+form {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: 0 30px;
+	height: 100%;
+	text-align: center;
+	width: 100%;
+}
+
+input {
+	background-color: rgba(28, 28, 30, 0.3);
+	border: none;
+	padding: 12px 15px;
+	margin: 8px 0;
+	width: 100%;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+	outline: none;
+	border-color: #13c8ec;
+	box-shadow: 0 0 10px rgba(19, 200, 236, 0.3);
+}
+
+input::placeholder {
+	color: rgba(194, 179, 179, 0.7);
+}
+
+.container {
+	background-color: #0a0a0c;
+	border-radius: 20px;
+  	box-shadow: 0 14px 28px rgba(19, 200, 236, 0.25), 
+            0 10px 10px rgba(19, 200, 236, 0.22);
+	position: relative;
+	overflow: hidden;
+	width: 900px;
+	max-width: 100%;
+	min-height: 550px;
+    border: 1px solid #13c8ec;
+}
+
+.form-container {
+	position: absolute;
+	top: 0;
+	height: 100%;
+	transition: all 0.6s ease-in-out;
+}
+
+.sign-in-container {
+	left: 0;
+	width: 50%;
+	z-index: 2;
+    background: #0a0a0c;
+	background: -webkit-linear-gradient(to right, #0b2328, #281025);
+	background: linear-gradient(to right, #0b2328, #281025);
+}
+
+.container.right-panel-active .sign-in-container {
+	transform: translateX(100%);
+}
+
+.sign-up-container {
+	left: 0;
+	width: 50%;
+	opacity: 0;
+	z-index: 1;
+    background: #0a0a0c;
+	background: -webkit-linear-gradient(to right, #0b2328, #281025);
+	background: linear-gradient(to right, #0b2328, #281025);
+}
+
+.container.right-panel-active .sign-up-container {
+	transform: translateX(100%);
+	opacity: 1;
+	z-index: 5;
+	animation: show 0.6s;
+}
+
+@keyframes show {
+	0%, 49.99% {
+		opacity: 0;
+		z-index: 1;
+	}
+	
+	50%, 100% {
+		opacity: 1;
+		z-index: 5;
+	}
+}
+
+.overlay-container {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 50%;
+	height: 100%;
+	overflow: hidden;
+	transition: transform 0.6s ease-in-out;
+	z-index: 100;
+}
+
+.container.right-panel-active .overlay-container{
+	transform: translateX(-100%);
+}
+
+.overlay {
+	background: #0a0a0c;
+	background: -webkit-linear-gradient(to right, #0b2328, #281025);
+	background: linear-gradient(to right, #0b2328, #281025);
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: 0 0;
+	color: #FFFFFF;
+	position: relative;
+	left: -100%;
+	height: 100%;
+	width: 200%;
+  	transform: translateX(0);
+	transition: transform 0.6s ease-in-out;
+}
+
+.container.right-panel-active .overlay {
+  	transform: translateX(50%);
+}
+
+.overlay-panel {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: 0 40px;
+	text-align: center;
+	top: 0;
+	height: 100%;
+	width: 50%;
+	transform: translateX(0);
+	transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left {
+	transform: translateX(-20%);
+}
+
+.container.right-panel-active .overlay-left {
+	transform: translateX(0);
+}
+
+.overlay-right {
+	right: 0;
+	transform: translateX(0);
+}
+
+.container.right-panel-active .overlay-right {
+	transform: translateX(20%);
+}
+
+.social-container {
+	margin: 15px 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.social-container a {
+	border: 1px solid #c2b3b3;
+    color: #c2b3b3;
+	border-radius: 50%;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0;
+	height: 40px;
+	width: 40px;
+	transition: all 0.3s ease;
+}
+
+.social-container a:hover {
+	border-color: #13c8ec;
+	color: #13c8ec;
+	transform: translateY(-3px);
+}
+
+/* Responsive Design */
+
+/* للشاشات المتوسطة */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .container {
+        width: 100%;
+        min-height: 600px;
+        border-radius: 15px;
+    }
+    
+    .form-container {
+        width: 100% !important;
+    }
+    
+    .sign-in-container,
+    .sign-up-container {
+        width: 100%;
+        left: 0;
+    }
+    
+    .container.right-panel-active .sign-in-container {
+        transform: translateX(0);
+        opacity: 0;
+        z-index: 1;
+    }
+    
+    .container.right-panel-active .sign-up-container {
+        transform: translateX(0);
+        opacity: 1;
+        z-index: 5;
+    }
+    
+    .overlay-container {
+        display: none;
+    }
+    
+    form {
+        padding: 20px 30px;
+    }
+    
+    h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    
+    p {
+        font-size: 14px;
+        margin: 10px 0;
+    }
+    
+    input {
+        padding: 12px 15px;
+        margin: 6px 0;
+    }
+    
+    button {
+        padding: 10px 35px;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+    
+    .social-container {
+        margin: 10px 0;
+    }
+    
+    .social-container a {
+        height: 35px;
+        width: 35px;
+        font-size: 14px;
+    }
+    
+    span {
+        font-size: 12px;
+        margin: 5px 0;
+    }
+    
+    a {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 480px) {
+    .container {
+        min-height: 550px;
+    }
+    
+    form {
+        padding: 15px 20px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    p {
+        font-size: 13px;
+    }
+    
+    input {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    button {
+        padding: 8px 25px;
+        font-size: 12px;
+    }
+    
+    .social-container a {
+        height: 32px;
+        width: 32px;
+        font-size: 13px;
+    }
+    
+    .sign-in-container,
+    .sign-up-container {
+        background: #0a0a0c;
+        background: -webkit-linear-gradient(to bottom, #0b2328, #281025);
+        background: linear-gradient(to bottom, #0b2328, #281025);
+    }
+}
+
+/* للشاشات الطويلة */
+@media (min-height: 800px) {
+    .container {
+        min-height: 600px;
+    }
+}
+
+/* تحسينات إضافية للشاشات المتوسطة التي تعمل باللمس */
+@media (hover: none) and (pointer: coarse) {
+    button:hover {
+        background-color: #13c8ec;
+        color: #FFFFFF;
+    }
+    
+    button.ghost:hover {
+        background-color: transparent;
+        border-color: #FFFFFF;
+        color: #FFFFFF;
+    }
+    
+    .social-container a:hover {
+        border-color: #c2b3b3;
+        color: #c2b3b3;
+        transform: none;
+    }
+    
+    input:focus {
+        border-color: #13c8ec;
+    }
+}
+
+/* للشاشات العرضية */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        width: 750px;
+        min-height: 520px;
+    }
+    
+    form {
+        padding: 0 35px;
+    }
+    
+    .overlay-panel {
+        padding: 0 30px;
+    }
+    
+    .overlay-panel h1 {
+        font-size: 22px;
+    }
+    
+    .overlay-panel p {
+        font-size: 13px;
+    }
+}
+
+/* للشاشات الكبيرة */
+@media (min-width: 1440px) {
+    .container {
+        width: 1000px;
+        min-height: 600px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    p {
+        font-size: 16px;
+    }
+    
+    input {
+        padding: 14px 18px;
+        font-size: 15px;
+    }
+    
+    button {
+        padding: 14px 50px;
+        font-size: 15px;
+    }
+}
+/* إضافة هذه الأكواد في نهاية ملف style.css */
+
+/* نصوص التبديل للموبايل */
+.switch-text {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #c2b3b3;
+    display: none; /* مخفي افتراضياً */
+}
+
+.switch-text a {
+    color: #13c8ec;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+/* للشاشات المتوسطة والصغيرة */
+@media (max-width: 768px) {
+    /* إظهار نصوص التبديل في الموبايل */
+    .mobile-only {
+        display: block !important;
+    }
+    
+    /* تحسين مظهر النموذج النشط */
+    .sign-in-container,
+    .sign-up-container {
+        transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+    }
+    
+    /* إخفاء النموذج غير النشط تماماً */
+    .container:not(.right-panel-active) .sign-up-container {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    
+    .container.right-panel-active .sign-in-container {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    
+    .container.right-panel-active .sign-up-container {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: all;
+    }
+    
+    /* تحسين المسافات للنصوص */
+    .switch-text {
+        margin: 15px 0 5px;
+    }
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 480px) {
+    .switch-text {
+        font-size: 13px;
+        margin-top: 15px;
+    }
+}

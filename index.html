@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" >
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEX CLOUD</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,800" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- CSS File -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+	<!-- إنشاء حساب -->
+	<div class="form-container sign-up-container">
+		<form action="#">
+			<h1>إنشاء حساب</h1>
+
+			<div class="social-container">
+				<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+				<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+			</div>
+
+			<span>أو استخدم بريدك الإلكتروني للتسجيل</span>
+
+			<input type="text" placeholder="الاسم" />
+			<input type="email" placeholder="البريد الإلكتروني" />
+			<input type="password" placeholder="كلمة المرور" />
+
+			<button class="signup-btn">إنشاء حساب</button>
+			
+			<!-- زر التبديل للموبايل - يظهر فقط في الشاشات الصغيرة -->
+			<p class="switch-text mobile-only">
+				لديك حساب بالفعل؟ <a href="#" id="mobileSignIn">تسجيل الدخول</a>
+			</p>
+		</form>
+	</div>
+
+	<!-- تسجيل الدخول -->
+	<div class="form-container sign-in-container">
+		<form action="#">
+			<h1>تسجيل الدخول</h1>
+
+			<div class="social-container">
+				<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+				<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+			</div>
+
+			<span>أو استخدم حسابك</span>
+
+			<input type="email" placeholder="البريد الإلكتروني" />
+			<input type="password" placeholder="كلمة المرور" />
+
+			<a href="#">هل نسيت كلمة المرور؟</a>
+
+			<button class="signin-btn">تسجيل الدخول</button>
+			
+			<!-- زر التبديل للموبايل - يظهر فقط في الشاشات الصغيرة -->
+			<p class="switch-text mobile-only">
+				ليس لديك حساب؟ <a href="#" id="mobileSignUp">إنشاء حساب</a>
+			</p>
+		</form>
+	</div>
+
+	<!-- الجزء المتحرك (يظهر فقط في الشاشات الكبيرة) -->
+	<div class="overlay-container">
+		<div class="overlay">
+
+			<div class="overlay-panel overlay-left">
+				<h1>مرحبًا بعودتك!</h1>
+				<p>للبقاء على تواصل معنا، يرجى تسجيل الدخول باستخدام بياناتك</p>
+				<button class="ghost" id="signIn">تسجيل الدخول</button>
+			</div>
+
+			<div class="overlay-panel overlay-right">
+				<h1>أهلًا بك!</h1>
+				<p>أدخل بياناتك الشخصية وابدأ رحلتك معنا</p>
+				<button class="ghost" id="signUp">إنشاء حساب</button>
+			</div>
+
+		</div>
+	</div>
+
+</div>
+
+<!-- JavaScript File -->
+<script src="script.js"></script>
+
+</body>
+</html>
